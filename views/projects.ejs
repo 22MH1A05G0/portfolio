@@ -1,0 +1,42 @@
+<%- include('partials/head', { pageTitle }) %>
+
+<section class="reveal">
+  <h1>Projects</h1>
+  <div id="projects-grid" class="projects-grid"></div>
+  <p style="color:var(--muted);margin-top:8px">Tip: Click Live to view deployments.</p>
+</section>
+
+<script>
+  async function loadProjects() {
+    try {
+      const res = await fetch('/api/projects');
+      const data = await res.json();
+      const grid = document.getElementById('projects-grid');
+      grid.innerHTML = (data.projects || []).map(p => {
+        const isAmplify = /Amplify/i.test(p.title) || (p.stack||[]).some(s=>/Amplify|Cognito/i.test(s));
+        const badge = isAmplify ? '<span class="badge">⭐ Featured: Serverless (Amplify)</span>' : '';
+        return `
+        <article class="card reveal">
+          <header>
+            <div>
+              <h3>${p.title}</h3>
+              ${badge}
+            </div>
+            ${p.stack ? `<ul class=\"tags small\">${p.stack.map(s=>`}<li>${s}</li>`).join('')}</ul>` : ''}
+          </header>
+          <p>${p.description}</p>
+          <div class="actions">
+            ${p.liveUrl ? `<a class=\"btn primary\" target=\"_blank\" rel=\"noopener\" href=\"${p.liveUrl}\">Live</a>` : ''}
+            ${p.repoUrl ? `<a class=\"btn\" target=\"_blank\" rel=\"noopener\" href=\"${p.repoUrl}\">Repo</a>` : ''}
+          </div>
+        </article>
+      `;}).join('');
+    } catch (e) {
+      document.getElementById('projects-grid').innerHTML = '<p>Failed to load projects.</p>';
+    }
+  }
+  loadProjects();
+</script>
+
+<%- include('partials/foot') %>
+

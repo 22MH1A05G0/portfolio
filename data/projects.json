@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Student Portfolio Website",
+    "description": "Dynamic student portfolio site with personalized student details (skills, projects, achievements). Hosted on AWS EC2.",
+    "stack": ["HTML", "CSS", "JavaScript", "AWS EC2"],
+    "liveUrl": "https://example.com/student-portfolio",
+    "repoUrl": "https://github.com/22MH1A05G0/student-portfolio"
+  },
+  {
+    "title": "Event Management System",
+    "description": "Automates registration and feedback for events. Increased efficiency by 15%.",
+    "stack": ["Node.js", "Express", "MongoDB"],
+    "liveUrl": "https://example.com/event-management",
+    "repoUrl": "https://github.com/22MH1A05G0/event-management"
+  },
+  {
+    "title": "Interactive Quiz Application",
+    "description": "Real-time quizzes, progress tracking, dynamic question handling. Built using Java + SQL backend.",
+    "stack": ["Java", "SQL", "Spring Boot"],
+    "liveUrl": "https://example.com/interactive-quiz",
+    "repoUrl": "https://github.com/22MH1A05G0/interactive-quiz"
+  },
+  {
+    "title": "Serverless Ecommerce Website (AWS Amplify)",
+    "description": "Fully serverless ecommerce site using AWS Amplify and Cognito.",
+    "stack": ["Node.js", "AWS Amplify", "Cognito", "Lambda"],
+    "liveUrl": "https://example.com/serverless-ecommerce",
+    "repoUrl": "https://github.com/22MH1A05G0/serverless-ecommerce"
+  }
+]
+
+
